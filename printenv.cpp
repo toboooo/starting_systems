@@ -8,25 +8,26 @@
 void print_all_variables() {
 	char **env = environ;
 	int env_len;
-	for (env_len = 0; *env; ++env_len, ++env);
+	for (env_len = 0; *env; ++env_len, ++env) {
+		;
+	}
 	env = environ;
 	std::sort(env, env + env_len, [](const char *s1, const char *s2) {
 		return strcmp(s1, s2) < 0;
 	});
-	while (*env) {
-		int len = std::strlen(*env);
+	for (int i = 0; i < env_len; ++i) {
+		int len = std::strlen(env[i]);
 		int equal_pt = -1;
-		for (int i = 0; i < len; ++i) {
-			if ((*env)[i] == '=') {
-				equal_pt = i;
+		for (int j = 0; j < len; ++j) {
+			if (env[i][j] == '=') {
+				equal_pt = j;
 				break;
 			}
 		}
-		std::cout.write(*env, equal_pt);
+		std::cout.write(env[i], equal_pt);
 		std::cout << '\t';
-		std::cout.write(*env + equal_pt + 1, len - equal_pt - 1);
+		std::cout.write(env[i] + equal_pt + 1, len - equal_pt - 1);
 		std::cout << '\n';
-		++env;
 	}
 }
 
