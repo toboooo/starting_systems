@@ -13,7 +13,7 @@ void print_all_variables() {
 	}
 	env = environ;
 	std::sort(env, env + env_len, [](const char *s1, const char *s2) {
-		return strcmp(s1, s2) < 0;
+		return std::strcmp(s1, s2) < 0;
 	});
 	for (int i = 0; i < env_len; ++i) {
 		int len = std::strlen(env[i]);
