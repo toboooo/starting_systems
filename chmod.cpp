@@ -35,7 +35,7 @@ int main(int argc, char *argv[]) {
 			std::cerr << "Error: Could not modify permissions\n";
 			return 1;
 		}
-		mode_t curr_mode = sb.st_mode;
+		mode_value = sb.st_mode;
 		int perm_shift;
 		switch (input_mode[2]) {
 		case 'r':
@@ -71,22 +71,20 @@ int main(int argc, char *argv[]) {
 		}
 		switch (input_mode[1]) {
 		case '+':
-			curr_mode |= perm_mask;
+			mode_value |= perm_mask;
 			break;
 		case '-':
-			curr_mode &= (~perm_mask);
+			mode_value &= (~perm_mask);
 			break;
 		default:
 			std::cerr << "Error: Invalid permission mode\n";
 			return 1;
 		}
-		mode_value = curr_mode;
 	}
 	else if (input_mode.length() == 9) {
 		int perm_shift = 0;
-		mode_t curr_mode = 0;
 		for (const char c : input_mode) {
-			curr_mode <<= 1;
+			mode_value <<= 1;
 			char expected;
 			switch (perm_shift) {
 			case 0:
@@ -100,7 +98,7 @@ int main(int argc, char *argv[]) {
 				break;
 			}
 			if (c == expected) {
-				curr_mode |= 1;
+				mode_value |= 1;
 			}
 			else if (c != '-') {
 				std::cerr << "Error: Invalid permission mode\n";
@@ -108,7 +106,6 @@ int main(int argc, char *argv[]) {
 			}
 			perm_shift = perm_shift == 2 ? 0 : perm_shift + 1;
 		}
-		mode_value = curr_mode;
 	}
 	else {
 		std::cerr << "Error: Invalid permission mode\n";
