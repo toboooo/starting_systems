@@ -69,8 +69,6 @@ int main(int argc, char *argv[]) {
 						std::cout << curr_name << '\n';
 						goto finished;
 					}
-					break;
-				default:
 					read_uid = false;
 				}
 				break;
