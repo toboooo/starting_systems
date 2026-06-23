@@ -53,10 +53,6 @@ std::string get_group_name(int target_gid) {
 						return curr_name;
 					}
 					read_gid = false;
-					break;
-				default:
-					read_gid = false;
-					break;
 				}
 				break;
 			default:
