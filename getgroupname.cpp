@@ -22,7 +22,7 @@ std::string get_group_name(int target_gid) {
 	int n_read;
 	int found_gid;
 	while ((n_read = read(filed, buf.get(), read_size))) {
-		for (int i = 0; i < read_size; ++i) {
+		for (int i = 0; i < n_read; ++i) {
 			switch (buf[i]) {
 			case '\n':
 				read_name = true;
@@ -52,6 +52,10 @@ std::string get_group_name(int target_gid) {
 						return curr_name;
 					}
 					read_gid = false;
+					break;
+				default:
+					read_gid = false;
+					break;
 				}
 				break;
 			default:
