@@ -46,6 +46,7 @@ std::string get_group_name(int target_gid) {
 					catch (...) {
 						std::cerr << "Error: Read invalid GID from "
 							"/etc/group\n";
+						continue;
 					}
 					if (found_gid == target_gid) {
 						close(filed);
