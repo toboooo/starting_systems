@@ -54,7 +54,7 @@ int main(int argc, char *argv[]) {
 		start = end;
 	}
 	if (!found) {
-		std::cerr << argv[1] << ": command not found\n";
+		std::cerr << arg << ": command not found\n";
 		return 1;
 	}
 	return 0;

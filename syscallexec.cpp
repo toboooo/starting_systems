@@ -4,14 +4,14 @@
 
 int main(int argc, char *argv[]) {
 	if (argc < 2) {
-		std::cerr << "Usage: syscallexec [-e ENV_VARS=values] [args...]\n";
+		std::cerr << "Usage: syscallexec [-e ENV_VARS=values] cmd [args...]\n";
 		return 1;
 	}
 	char **edited_env = environ;
 	int i = 1;
 	if (std::strcmp(argv[1], "-e") == 0) {
 		++i;
-		while (true) {
+		while (i < argc) {
 			char *arg = argv[i];
 			int eq_pt = 0;
 			for (eq_pt = 0; arg[eq_pt] != '=' && arg[eq_pt] != '\0'; ++eq_pt);
@@ -28,7 +28,11 @@ int main(int argc, char *argv[]) {
 			++i;
 		}
 	}
-	if (std::strlen(argv[i]) == 0 || argv[i][0] != '/') {
+	if (i >= argc || std::strlen(argv[i]) == 0) {
+		std::cerr << "Error: No command was provided\n";
+		return 1;
+	}
+	else if (argv[i][0] != '/') {
 		std::cerr << "Error: " << argv[i] << " is not an absolute path\n";
 		return 1;
 	}
