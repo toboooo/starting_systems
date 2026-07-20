@@ -48,7 +48,7 @@ void substitute_vars(std::string &line) {
 	}
 }
 
-std::vector<std::string> split_line(std::string line) {
+std::vector<std::string> split_line(const std::string &line) {
 	std::vector<std::string> split_line;
 	int i = 0;
 	while (i < line.length()) {
