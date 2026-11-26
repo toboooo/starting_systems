@@ -50,8 +50,9 @@ bool show_ascii) {
 			int buf_index = curr_line_pos + col * column_width;
 			int line_lim = curr_line_pos + (col + 1) * column_width;
 			for (int i = buf_index; i < line_lim && i < buflen; ++i) {
-				output.push_back(hexds[buf[i]>>4]);
-				output.push_back(hexds[buf[i]&0xF]);
+				unsigned char b = static_cast<unsigned char>(buf[i]);
+				output.push_back(hexds[b>>4]);
+				output.push_back(hexds[b&0xF]);
 				output.push_back(' ');
 			}
 			output.push_back(' ');
